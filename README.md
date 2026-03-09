@@ -1,129 +1,71 @@
-<div align="center">
+# MoveUp API
 
-# 🏋️ MoveUp API
+REST API for a sports coaching platform, built with Node.js and Express.
 
-### Plateforme de coaching sportif et gestion d'entraînements
-
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-5.1.0-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![License](https://img.shields.io/badge/License-ISC-blue?style=for-the-badge)](LICENSE)
-
-[Fonctionnalités](#-fonctionnalités) • [Installation](#-installation) • [API](#-api-endpoints) • [Documentation](#-documentation)
+Original repository: [DevNexus59/API-MoveUp](https://github.com/DevNexus59/API-MoveUp)
 
 ---
 
-</div>
+## Description
 
-## 📋 Description
-
-**MoveUp** est une API REST complète développée avec Node.js et Express qui permet de gérer une plateforme de coaching sportif avec :
-
-- 🔐 **Authentification sécurisée** (classique + Google OAuth)
-- 👤 **Gestion des profils** utilisateurs
-- 💪 **Catalogue d'exercices** (55 exercices disponibles)
-- 👨‍🏫 **10 coachs professionnels**
-- ⭐ **Système de favoris**
-- 📅 **Planning personnalisé**
-- 🏆 **Badges et achievements** (12 badges)
-- 💬 **Avis et évaluations**
+MoveUp is a REST API that manages a sports coaching platform. It handles user authentication, exercise catalog browsing, coach listings, favorites, personalized planning, a badge system, and user reviews.
 
 ---
 
-## ✨ Fonctionnalités
+## Features
 
-<table>
-<tr>
-<td width="50%">
-
-### 🔑 Authentification
-- ✅ Inscription/Connexion classique
-- ✅ OAuth Google
-- ✅ JWT (stocké en cookie HTTP-only)
-- ✅ Réinitialisation de mot de passe par email
-- ✅ Hashage sécurisé (bcrypt)
-
-</td>
-<td width="50%">
-
-### 👤 Gestion Utilisateurs
-- ✅ Profils personnalisés
-- ✅ Upload de photo de profil
-- ✅ Types : Personnel/Professionnel
-- ✅ Niveaux d'expérience
-- ✅ Régimes alimentaires
-- ✅ Statistiques d'entraînement
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 💪 Exercices
-- ✅ 55 exercices variés
-- ✅ GIFs animés
-- ✅ Instructions détaillées
-- ✅ Muscles ciblés
-- ✅ Durée et difficulté
-- ✅ Catégories (musculation, cardio, gainage, étirement)
-
-</td>
-<td width="50%">
-
-### 🏆 Gamification
-- ✅ 12 badges déblocables
-- ✅ Badges de progression
-- ✅ Badges de régularité
-- ✅ Badges horaires
-- ✅ Badges de diversité
-- ✅ Suivi des statistiques
-
-</td>
-</tr>
-</table>
+- Authentication (classic + Google OAuth), JWT stored in HTTP-only cookies
+- User profile management with photo upload
+- Exercise catalog (55 exercises with GIFs, instructions, targeted muscles, difficulty)
+- Coach listing (10 coaches)
+- Favorites system
+- Personalized weekly planning
+- Badge and achievement system (12 badges)
+- Reviews and ratings
 
 ---
 
-## 🚀 Installation
-
-### Prérequis
+## Requirements
 
 - Node.js >= 18
 - npm >= 6
 
-### Étapes d'installation
+---
+
+## Installation
 
 ```bash
-# 1. Cloner le repository
-git clone https://github.com/minisquall59/api-auth.git
-cd api-auth
+# Clone the repository
+git clone https://github.com/DevNexus59/API-MoveUp.git
+cd API-MoveUp
 
-# 2. Installer les dépendances
+# Install dependencies
 npm install
 
-# 3. Configurer les variables d'environnement
+# Set up environment variables
 cp .exemple.env .env
-# Éditer .env avec vos propres valeurs
+# Edit .env with your own values
 
-# 4. Lancer le serveur en mode développement
+# Start the development server
 npm run dev
 ```
 
-Le serveur démarre sur **`http://localhost:4000`** 🚀
+The server starts on `http://localhost:4000`.
 
 ---
 
-## 🔧 Configuration
+## Configuration
 
-Créez un fichier `.env` à la racine avec les variables suivantes :
+Create a `.env` file at the root with the following variables:
 
 ```env
-JWT_SECRET=votre_super_secret_key_unique_et_difficile_a_deviner
-CLIENT_ID=votre_client_id_google
-EMAIL_USER=votre_email
-EMAIL_PASS=votre_mot_de_passe_application
+JWT_SECRET=your_secret_key
+CLIENT_ID=your_google_client_id
+EMAIL_USER=your_email
+EMAIL_PASS=your_app_password
 ```
 
-### Configuration CORS
+### CORS
 
 ```javascript
 {
@@ -135,11 +77,11 @@ EMAIL_PASS=votre_mot_de_passe_application
 
 ---
 
-## 📁 Structure du Projet
+## Project Structure
 
 ```
-api-auth/
-├── 📂 controllers/          # Logique métier
+MoveUpBack/
+├── controllers/
 │   ├── authController.js
 │   ├── badgeController.js
 │   ├── dataController.js
@@ -147,15 +89,13 @@ api-auth/
 │   ├── planningController.js
 │   ├── reviewsController.js
 │   └── userController.js
-│
-├── 📂 models/              # Accès aux données
+├── models/
 │   ├── badgeModel.js
 │   ├── coachsModel.js
 │   ├── exercisesModel.js
 │   ├── reviewModel.js
 │   └── userModel.js
-│
-├── 📂 routes/              # Définition des routes
+├── routes/
 │   ├── authRoutes.js
 │   ├── badgesRoutes.js
 │   ├── dataRoutes.js
@@ -163,225 +103,149 @@ api-auth/
 │   ├── planningRoutes.js
 │   ├── reviewsRoutes.js
 │   └── userRoutes.js
-│
-├── 📂 middlewares/         # Middlewares (multer)
+├── middlewares/
 │   └── multerMiddleware.js
-│
-├── 📂 data/                # Base de données JSON
+├── data/
 │   ├── users.json
 │   ├── exercices.json
 │   ├── coach.json
 │   ├── badges.json
 │   └── reviews.json
-│
-├── 📂 public/              # Fichiers statiques
+├── public/
 │   └── images/
-│
-└── 📄 index.js             # Point d'entrée
+├── Dockerfile
+├── Biome.json
+├── index.js
+└── package.json
 ```
 
 ---
 
-## 🛣️ API Endpoints
+## API Endpoints
 
-### 🔐 Authentification `/api/auth`
+### Authentication `/api/auth`
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `POST` | `/login` | Connexion utilisateur |
-| `POST` | `/register` | Inscription |
-| `POST` | `/google-login` | Connexion via Google OAuth |
-| `POST` | `/forgot-password` | Demande de réinitialisation |
-| `POST` | `/reset-password` | Réinitialisation du mot de passe |
-| `GET` | `/getme` | Récupérer l'utilisateur connecté |
-| `POST` | `/logout` | Déconnexion |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/login` | User login |
+| `POST` | `/register` | User registration |
+| `POST` | `/google-login` | Google OAuth login |
+| `POST` | `/forgot-password` | Request password reset |
+| `POST` | `/reset-password` | Reset password |
+| `GET` | `/getme` | Get current user |
+| `POST` | `/logout` | Logout |
 
-### 👤 Utilisateurs `/api/users`
+### Users `/api/users`
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `GET` | `/` | Liste des utilisateurs |
-| `GET` | `/:id` | Détails d'un utilisateur |
-| `PATCH` | `/:id` | Modifier un utilisateur (+ upload photo) |
-| `DELETE` | `/:id` | Supprimer un utilisateur |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/` | List all users |
+| `GET` | `/:id` | Get user by ID |
+| `PATCH` | `/:id` | Update user (with optional photo upload) |
+| `DELETE` | `/:id` | Delete user |
 
-### 💪 Exercices `/api`
+### Exercises & Coaches `/api`
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `GET` | `/exercices` | Liste des exercices |
-| `GET` | `/exercices/:id` | Détails d'un exercice |
-| `GET` | `/coach` | Liste des coachs |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/exercices` | List all exercises |
+| `GET` | `/exercices/:id` | Get exercise by ID |
+| `GET` | `/coach` | List all coaches |
 
-### ⭐ Favoris `/api`
+### Favorites `/api`
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `GET` | `/users/:id/favorites` | Liste des favoris d'un utilisateur |
-| `PATCH` | `/:userId/favorites` | Ajouter/retirer un favori |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/users/:id/favorites` | Get user favorites |
+| `PATCH` | `/:userId/favorites` | Add or remove a favorite |
 
-### 📅 Planning `/api`
+### Planning `/api`
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `GET` | `/users/:id/planning` | Planning d'un utilisateur |
-| `PUT` | `/users/:id/planning` | Sauvegarder le planning |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/users/:id/planning` | Get user planning |
+| `PUT` | `/users/:id/planning` | Save user planning |
 
-### 🏆 Badges `/api`
+### Badges `/api`
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `GET` | `/badges` | Liste de tous les badges |
-| `GET` | `/users/:userId/badges` | Badges débloqués par un utilisateur |
-| `POST` | `/achievements/track` | Enregistrer une progression |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/badges` | List all badges |
+| `GET` | `/users/:userId/badges` | Get badges unlocked by a user |
+| `POST` | `/achievements/track` | Track progress |
 
-### 💬 Avis `/api/reviews`
+### Reviews `/api/reviews`
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `GET` | `/` | Liste des avis |
-| `POST` | `/` | Créer un avis |
-
----
-
-## 🏆 Système de Badges
-
-### Types de badges
-
-#### 📈 Badges de Progression (PROGRESSION)
-- 🥉 **Premier Pas** - 1 exercice complété
-- 🥈 **Assidu** - 50 exercices complétés
-- 🥇 **Héros** - 100 exercices complétés
-
-#### ⏱️ Badges de Régularité (LOGIC)
-- 📅 **Semaine Parfaite** - 7 jours consécutifs
-- 📆 **Mois Parfait** - 30 jours consécutifs
-
-#### 🕐 Badges Horaires (LOGIC)
-- 🌅 **Lève-tôt** - 10 séances avant 7h
-- 🌙 **Noctambule** - 10 séances après 22h
-
-#### 🎯 Badges de Diversité (LOGIC)
-- 🎨 **Touche à tout** - 5 exercices différents
-- 🗺️ **Explorateur** - 10 exercices différents
-- 🎓 **Spécialiste** - 50 fois le même exercice
-
-#### ⏲️ Badges de Durée (LOGIC)
-- ⏱️ **10 Minutes** - 600 secondes cumulées
-- ⏰ **2 Heures** - 7200 secondes cumulées
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/` | List all reviews |
+| `POST` | `/` | Create a review |
 
 ---
 
-## 💻 Technologies Utilisées
+## Badge System
 
-<div align="center">
+**Progression badges**
+- First Step - 1 exercise completed
+- Committed - 50 exercises completed
+- Hero - 100 exercises completed
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![Google OAuth](https://img.shields.io/badge/Google_OAuth-4285F4?style=for-the-badge&logo=google&logoColor=white)
-![Nodemailer](https://img.shields.io/badge/Nodemailer-0078D4?style=for-the-badge&logo=mail.ru&logoColor=white)
+**Consistency badges**
+- Perfect Week - 7 consecutive days
+- Perfect Month - 30 consecutive days
 
-</div>
+**Time-of-day badges**
+- Early Bird - 10 sessions before 7am
+- Night Owl - 10 sessions after 10pm
 
-### Dépendances principales
+**Diversity badges**
+- Jack of All Trades - 5 different exercises
+- Explorer - 10 different exercises
+- Specialist - 50 times the same exercise
+
+**Duration badges**
+- 10 Minutes - 600 cumulative seconds
+- 2 Hours - 7200 cumulative seconds
+
+---
+
+## Dependencies
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| `express` | 5.1.0 | Framework web |
-| `bcrypt` | 6.0.0 | Hashage des mots de passe |
-| `jsonwebtoken` | 9.0.2 | Authentification JWT |
-| `google-auth-library` | 10.5.0 | OAuth Google |
-| `nodemailer` | 7.0.10 | Envoi d'emails |
-| `multer` | 2.0.2 | Upload de fichiers |
-| `moment` | 2.30.1 | Gestion des dates |
-| `cors` | 2.8.5 | Gestion CORS |
+| `express` | ^5.1.0 | Web framework |
+| `bcrypt` | ^6.0.0 | Password hashing |
+| `jsonwebtoken` | ^9.0.2 | JWT authentication |
+| `google-auth-library` | ^10.5.0 | Google OAuth |
+| `nodemailer` | ^7.0.10 | Email sending |
+| `multer` | ^2.0.2 | File upload |
+| `moment` | ^2.30.1 | Date handling |
+| `cors` | ^2.8.5 | CORS management |
+| `cookie-parser` | ^1.4.7 | Cookie parsing |
+| `dotenv` | ^17.2.3 | Environment variables |
+
+Dev dependencies: `nodemon`, `@biomejs/biome`
 
 ---
 
-## 📊 Données
+## Security
 
-### 👥 Utilisateurs
-
-Chaque utilisateur peut avoir :
-- Informations personnelles (nom, email, adresse, téléphone)
-- Type d'utilisateur (Personnel/Professionnel)
-- Niveau d'expérience (Débutant/Intermédiaire/Expert)
-- Régime alimentaire (Sans restriction, Végétarien, Vegan, etc.)
-- Abonnement (Gratuit/Premium/Pro)
-- Photo de profil
-- Exercices favoris
-- Planning personnalisé
-- Badges débloqués
-- Statistiques d'entraînement
-
-### 💪 Exercices (55 disponibles)
-
-Chaque exercice contient :
-- GIF animé
-- Instructions détaillées
-- Muscles ciblés
-- Équipement requis
-- Durée
-- Difficulté (Facile/Intermédiaire/Difficile)
-- Type d'activité (Musculation/Cardio/Gainage/Étirement)
-
-### 👨‍🏫 Coachs (10 disponibles)
-
-- Nom et prénom
-- Adresse et coordonnées
-- Photo de profil
-- Spécialités
-- Présentation
+- Passwords hashed with bcrypt (10 rounds)
+- JWT stored in HTTP-only cookies
+- Token expiration: 1h for JWT, 15min for password reset
+- CORS configured
+- Sensitive variables stored in `.env`
 
 ---
 
-## 📝 Scripts Disponibles
+## Scripts
 
 ```bash
-# Mode développement avec nodemon
-npm run dev
-
-# Tests (non configurés)
-npm test
+npm run dev   # Start with nodemon
 ```
 
 ---
 
-## 🔒 Sécurité
-
-- ✅ Mots de passe hashés avec **bcrypt** (10 rounds)
-- ✅ JWT stockés dans des cookies **HTTP-only**
-- ✅ Validation des entrées utilisateur
-- ✅ Protection CORS configurée
-- ✅ Variables d'environnement sensibles dans `.env`
-- ✅ Tokens d'expiration (1h pour JWT, 15min pour reset password)
-
----
-
-## 🤝 Contributeurs
-
-Projet développé dans le cadre d'une formation en développement web.
-
----
-
-## 📄 Licence
+## License
 
 ISC
-
----
-
-## 🔗 Liens
-
-- 📦 [Repository GitHub](https://github.com/minisquall59/api-auth)
-- 🐛 [Signaler un bug](https://github.com/minisquall59/api-auth/issues)
-
----
-
-<div align="center">
-
-### 💪 Fait avec passion pour le sport et le code
-
-⭐ **N'oubliez pas de star le projet si vous l'aimez !** ⭐
-
-</div>
