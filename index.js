@@ -16,12 +16,16 @@ import cookieParser from "cookie-parser";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // --- Middlewares ---
 app.use(
 	cors({
-		origin: ["https://moveup.pierrefourdin.dev", "http://localhost:3000"], // VOTRE PORT EXACT DU FRONTEND
+		origin: [
+			"https://moveup.pierrefourdin.dev",
+			"http://localhost:3000",
+			"https://move-up-front-client.vercel.app",
+		],
 		methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
 		credentials: true,
 	}),
